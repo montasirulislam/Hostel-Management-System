@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span>🏨</span>
+                <h2>HostelPro</h2>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a href="#dashboard" class="active">▦ Dashboard</a>
+                <a href="#students">♙ Students</a>
+                <a href="#rooms">▣ Room Management</a>
+                <a href="#allocation">⌂ Room Allocation</a>
+                <a href="#payments">৳ Payments</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Hostel Management</p>
+                <small>Version 1.0</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Hostel Dashboard</h2>
+                    <p>Welcome to Hostel Management System</p>
+                </div>
+                <div class="admin">
+                    <span>👤</span>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+
+                <!-- Dashboard -->
+                <section id="dashboard">
+                    <div class="welcome">
+                        <div>
+                            <h2>Welcome Back, Admin!</h2>
+                            <p>Manage your hostel information easily.</p>
+                        </div>
+                        <span>🏠</span>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">♙</div>
+                            <p>Total Students</p>
+                            <h2 id="totalStudents">0</h2>
+                            <small>Registered students</small>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon purple">▣</div>
+                            <p>Total Rooms</p>
+                            <h2 id="totalRooms">0</h2>
+                            <small>Available hostel rooms</small>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon orange">⌂</div>
+                            <p>Occupied Rooms</p>
+                            <h2 id="occupiedRooms">0</h2>
+                            <small>Currently occupied</small>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon green">✓</div>
+                            <p>Available Rooms</p>
+                            <h2 id="availableRooms">0</h2>
+                            <small>Rooms with vacancy</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Room Management -->
+                <section id="rooms" class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Room Management</h2>
+                            <p>Add and manage hostel rooms</p>
+                        </div>
+                    </div>
+
+                    <form id="roomForm" class="form-grid">
+                        <input type="text" id="roomNumber"
+                            placeholder="Room Number (e.g. 101)" required>
+
+                        <select id="roomType" required>
+                            <option value="">Select Room Type</option>
+                            <option value="Single">Single</option>
+                            <option value="Double">Double</option>
+                            <option value="Triple">Triple</option>
+                        </select>
+
+                        <input type="number" id="capacity"
+                            placeholder="Room Capacity" min="1" max="10" required>
+
+                        <button type="submit">+ Add Room</button>
+                    </form>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Room No.</th>
+                                    <th>Room Type</th>
+                                    <th>Capacity</th>
+                                    <th>Occupied</th>
+                                    <th>Available Beds</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="roomTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Student Management -->
+                <section id="students" class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Student Management</h2>
+                            <p>Register and manage hostel students</p>
+                        </div>
+                    </div>
+
+                    <form id="studentForm" class="form-grid">
+                        <input type="text" id="studentName"
+                            placeholder="Student Name" required>
+
+                        <input type="text" id="studentRoll"
+                            placeholder="Student Roll" required>
+
+                        <input type="text" id="department"
+                            placeholder="Department" required>
+
+                        <input type="tel" id="phone"
+                            placeholder="Phone Number" required>
+
+                        <button type="submit">+ Add Student</button>
+                    </form>
+
+                    <input type="text" id="searchStudent"
+                        class="search" placeholder="Search student by name or roll...">
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll</th>
+                                    <th>Student Name</th>
+                                    <th>Department</th>
+                                    <th>Phone</th>
+                                    <th>Room</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Room Allocation -->
+                <section id="allocation" class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Room Allocation</h2>
+                            <p>Assign rooms to registered students</p>
+                        </div>
+                    </div>
+
+                    <form id="allocationForm" class="form-grid">
+                        <select id="allocationStudent" required>
+                            <option value="">Select Student</option>
+                        </select>
+
+                        <select id="allocationRoom" required>
+                            <option value="">Select Room</option>
+                        </select>
+
+                        <button type="submit">Allocate Room</button>
+                    </form>
+                </section>
+
+                <!-- Payment Management -->
+                <section id="payments" class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Payment Management</h2>
+                            <p>Manage monthly hostel fees</p>
+                        </div>
+                    </div>
+
+                    <form id="paymentForm" class="form-grid">
+                        <select id="paymentStudent" required>
+                            <option value="">Select Student</option>
+                        </select>
+
+                        <input type="number" id="feeAmount"
+                            placeholder="Fee Amount (৳)" min="1" required>
+
+                        <select id="paymentStatus" required>
+                            <option value="">Payment Status</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Unpaid">Unpaid</option>
+                        </select>
+
+                        <button type="submit">Save Payment</button>
+                    </form>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Roll</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer>
+                Hostel Management System | College Project
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
